@@ -11,12 +11,16 @@ const (
 )
 
 type Task struct {
-	ID          int64     `json:"id"`
-	Title       string    `json:"title"`
-	Description string    `json:"description"`
-	Status      Status    `json:"status"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID          int64      `json:"id"`
+	Title       string     `json:"title"`
+	Description string     `json:"description"`
+	Status      Status     `json:"status"`
+	CreatedAt   time.Time  `json:"created_at"`
+	UpdatedAt   time.Time  `json:"updated_at"`
+
+	// заполняются только если задача создана по расписанию
+	ScheduleID    *int64     `json:"schedule_id,omitempty"`
+	ScheduledDate *time.Time `json:"scheduled_date,omitempty"`
 }
 
 func (s Status) Valid() bool {
